@@ -4,6 +4,24 @@ bundle:
 include:
   - resources/**/*.yml
 
+variables:
+  catalog:
+    description: Unity Catalog for this environment
+    default: shopsphere_dev
+
 targets:
   dev:
+    default: true
     mode: development
+    variables:
+      catalog: shopsphere_dev
+
+  staging:
+    mode: production
+    variables:
+      catalog: shopsphere_stg
+
+  prod:
+    mode: production
+    variables:
+      catalog: shopsphere_prod
