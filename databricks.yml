@@ -18,10 +18,14 @@ targets:
 
   staging:
     mode: production
+    workspace:
+      root_path: /Workspace/Users/bharatkn786@gmail.com/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: shopsphere_stg
 
   prod:
     mode: production
+    workspace:
+      root_path: /Workspace/Users/bharatkn786@gmail.com/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: shopsphere_prod
