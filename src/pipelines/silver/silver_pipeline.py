@@ -1,4 +1,4 @@
-%python
+
 """Simple Silver tables: read Bronze, remove bad rows and duplicates."""
 
 from pyspark import pipelines as dp

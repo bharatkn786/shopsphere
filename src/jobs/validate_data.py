@@ -1,4 +1,4 @@
-%python
+
 """Validate the cleaned Silver tables and publish a compact job result."""
 
 import sys

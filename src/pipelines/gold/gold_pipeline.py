@@ -1,4 +1,3 @@
-%python
 """Simple business summaries built from the Silver tables."""
 
 from pyspark import pipelines as dp
