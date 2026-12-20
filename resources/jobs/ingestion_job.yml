@@ -1,0 +1,54 @@
+
+resources:
+  jobs:
+    ingestion_job:
+      name: ingestion_job
+      description: Ingest all ShopSphere datasets into Bronze tables.
+
+      tasks:
+        - task_key: customers_task
+          spark_python_task:
+            python_file: ../../src/ingestion/ingest_dataset.py
+            parameters:
+              - customers
+          environment_key: default
+
+        - task_key: products_task
+          spark_python_task:
+            python_file: ../../src/ingestion/ingest_dataset.py
+            parameters:
+              - products
+          environment_key: default
+
+        - task_key: orders_task
+          spark_python_task:
+            python_file: ../../src/ingestion/ingest_dataset.py
+            parameters:
+              - orders
+          environment_key: default
+
+        - task_key: order_items_task
+          spark_python_task:
+            python_file: ../../src/ingestion/ingest_dataset.py
+            parameters:
+              - order_items
+          environment_key: default
+
+        - task_key: payments_task
+          spark_python_task:
+            python_file: ../../src/ingestion/ingest_dataset.py
+            parameters:
+              - payments
+          environment_key: default
+
+        - task_key: returns_task
+          spark_python_task:
+            python_file: ../../src/ingestion/ingest_dataset.py
+            parameters:
+              - returns
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"

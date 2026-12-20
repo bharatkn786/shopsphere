@@ -1,0 +1,49 @@
+
+resources:
+  jobs:
+    validation_job:
+      name: validation_job
+      description: Validate cleaned ShopSphere Silver tables and branch based on the result.
+
+      tasks:
+        # Run all validation checks
+        - task_key: validate_data
+          spark_python_task:
+            python_file: ../../src/jobs/validate_data.py
+          environment_key: default
+
+        # Check whether invalid records exist
+        - task_key: check_validation
+          depends_on:
+            - task_key: validate_data
+          condition_task:
+            op: GREATER_THAN
+            left: "{{tasks.validate_data.values.total_invalid}}"
+            right: "0"
+
+        # Invalid records found
+        - task_key: validation_failed
+          depends_on:
+            - task_key: check_validation
+              outcome: "true"
+          spark_python_task:
+            python_file: ../../src/jobs/validation_result.py
+            parameters:
+              - FAILED
+          environment_key: default
+
+        # All checks passed
+        - task_key: validation_passed
+          depends_on:
+            - task_key: check_validation
+              outcome: "false"
+          spark_python_task:
+            python_file: ../../src/jobs/validation_result.py
+            parameters:
+              - PASSED
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"

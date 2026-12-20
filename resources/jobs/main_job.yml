@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    shopsphere_main_job:
+      name: shopsphere_main_job
+      description: Run ShopSphere ingestion, Silver cleaning, Silver validation, then Gold.
+
+      tasks:
+        - task_key: ingest_data
+          run_job_task:
+            job_id: ${resources.jobs.ingestion_job.id}
+
+        - task_key: run_silver
+          depends_on:
+            - task_key: ingest_data
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.silver_pipeline.id}
+
+        - task_key: validate_silver
+          depends_on:
+            - task_key: run_silver
+          run_job_task:
+            job_id: ${resources.jobs.validation_job.id}
+
+        - task_key: run_gold
+          depends_on:
+            - task_key: validate_silver
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.gold_pipeline.id}

@@ -1,0 +1,10 @@
+resources:
+  pipelines:
+    silver_pipeline:
+      name: shopsphere_silver
+      catalog: workspace
+      schema: silver
+      serverless: true
+      libraries:
+        - file:
+            path: ../../src/pipelines/silver/silver_pipeline.py
