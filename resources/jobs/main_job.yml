@@ -1,7 +1,7 @@
 resources:
   jobs:
     shopsphere_main_job:
-      name: shopsphere_main_job
+      name: shopsphere_main_job_${bundle.target}
       description: Run ShopSphere ingestion, Silver cleaning, Silver validation, then Gold.
 
       tasks:

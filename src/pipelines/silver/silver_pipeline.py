@@ -1,14 +1,18 @@
+%python
 """Simple Silver tables: read Bronze, remove bad rows and duplicates."""
 
 from pyspark import pipelines as dp
 from pyspark.sql.functions import col
 
 
+catalog = spark.conf.get("bundle_catalog")
+
+
 # Customers: keep one row for each customer ID.
 @dp.materialized_view(name="customers")  # means Treat this function as a table in my pipeline.
 def silver_customers():
     return (
-        spark.read.table("workspace.bronze.customers")
+        spark.read.table(f"{catalog}.bronze.customers")
         .filter(col("customer_id").isNotNull())
         .dropDuplicates(["customer_id"])
     )
@@ -18,7 +22,7 @@ def silver_customers():
 @dp.materialized_view(name="products")
 def silver_products():
     return (
-        spark.read.table("workspace.bronze.products")
+        spark.read.table(f"{catalog}.bronze.products")
         .filter(col("product_id").isNotNull() & (col("price") > 0))
         .dropDuplicates(["product_id"])
     )
@@ -28,7 +32,7 @@ def silver_products():
 @dp.materialized_view(name="orders")
 def silver_orders():
     orders = (
-        spark.read.table("workspace.bronze.orders")
+        spark.read.table(f"{catalog}.bronze.orders")
         .filter(col("order_id").isNotNull())
         .dropDuplicates(["order_id"])
     )
@@ -40,7 +44,7 @@ def silver_orders():
 @dp.materialized_view(name="order_items")
 def silver_order_items():
     items = (
-        spark.read.table("workspace.bronze.order_items")
+        spark.read.table(f"{catalog}.bronze.order_items")
         .filter(
             col("order_item_id").isNotNull()
             & (col("quantity") > 0)
@@ -57,7 +61,7 @@ def silver_order_items():
 @dp.materialized_view(name="payments")
 def silver_payments():
     payments = (
-        spark.read.table("workspace.bronze.payments")
+        spark.read.table(f"{catalog}.bronze.payments")
         .filter(col("payment_id").isNotNull() & (col("amount") >= 0))
         .dropDuplicates(["payment_id"])
     )
@@ -69,7 +73,7 @@ def silver_payments():
 @dp.materialized_view(name="returns")
 def silver_returns():
     returns = (
-        spark.read.table("workspace.bronze.returns")
+        spark.read.table(f"{catalog}.bronze.returns")
         .filter(col("return_id").isNotNull() & (col("refund_amount") >= 0))
         .dropDuplicates(["return_id"])
     )

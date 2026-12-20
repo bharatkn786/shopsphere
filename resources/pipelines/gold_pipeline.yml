@@ -1,10 +1,12 @@
 resources:
   pipelines:
     gold_pipeline:
-      name: shopsphere_gold
-      catalog: workspace
+      name: shopsphere_gold_${bundle.target}
+      catalog: ${var.catalog}
       schema: gold
       serverless: true
+      configuration:
+        bundle_catalog: ${var.catalog}
       libraries:
         - file:
             path: ../../src/pipelines/gold/gold_pipeline.py

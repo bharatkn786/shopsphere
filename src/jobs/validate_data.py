@@ -1,4 +1,7 @@
+%python
 """Validate the cleaned Silver tables and publish a compact job result."""
+
+import sys
 
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, row_number
@@ -9,15 +12,15 @@ VALID_ORDER_STATUSES = ("PLACED", "SHIPPED", "DELIVERED", "CANCELLED")
 VALID_PAYMENT_STATUSES = ("SUCCESS", "PENDING", "FAILED")
 
 
-def validate_data():
+def validate_data(catalog):
     spark = SparkSession.builder.getOrCreate()
 
-    customers = spark.table("workspace.silver.customers")
-    products = spark.table("workspace.silver.products")
-    orders = spark.table("workspace.silver.orders")
-    order_items = spark.table("workspace.silver.order_items")
-    payments = spark.table("workspace.silver.payments")
-    returns = spark.table("workspace.silver.returns")
+    customers = spark.table(f"{catalog}.silver.customers")
+    products = spark.table(f"{catalog}.silver.products")
+    orders = spark.table(f"{catalog}.silver.orders")
+    order_items = spark.table(f"{catalog}.silver.order_items")
+    payments = spark.table(f"{catalog}.silver.payments")
+    returns = spark.table(f"{catalog}.silver.returns")
 
     checks = []
 
@@ -111,4 +114,5 @@ def validate_data():
 
 
 if __name__ == "__main__":
-    validate_data()
+    catalog = sys.argv[1]
+    validate_data(catalog)

@@ -3,17 +3,17 @@ from pyspark.sql import SparkSession
 import sys
 
 
-def ingest_dataset(dataset):
+def ingest_dataset(dataset, catalog):
 
     spark = SparkSession.builder.getOrCreate()
 
-    base_path = "/Volumes/workspace/bronze/shopsphere_files"
+    base_path = f"/Volumes/{catalog}/bronze/shopsphere_files"
 
     source_path = f"{base_path}/{dataset}/"
     schema_path = f"{base_path}/schemas/{dataset}/"
     checkpoint_path = f"{base_path}/checkpoints/{dataset}/"
 
-    target_table = f"workspace.bronze.{dataset}"
+    target_table = f"{catalog}.bronze.{dataset}"
 
     # Read CSV files using Auto Loader
     stream_df = (
@@ -37,15 +37,16 @@ def ingest_dataset(dataset):
 
     query.awaitTermination()
 
-    print(f"{dataset} ingestion completed!")
+    print(f"{dataset} ingestion completed into {target_table}!")
 
 
 if __name__ == "__main__":
 
-    if len(sys.argv) < 2:
-        raise ValueError("Please provide a dataset name.")
+    if len(sys.argv) < 3:
+        raise ValueError("Please provide a dataset name and a catalog.")
 
     dataset = sys.argv[1]
+    catalog = sys.argv[2]
 
     allowed_datasets = [
         "customers",
@@ -59,4 +60,4 @@ if __name__ == "__main__":
     if dataset not in allowed_datasets:
         raise ValueError(f"Unsupported dataset: {dataset}")
 
-    ingest_dataset(dataset)
+    ingest_dataset(dataset, catalog)

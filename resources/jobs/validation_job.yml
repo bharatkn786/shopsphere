@@ -1,8 +1,7 @@
-
 resources:
   jobs:
     validation_job:
-      name: validation_job
+      name: validation_job_${bundle.target}         # CHANGED: added suffix
       description: Validate cleaned ShopSphere Silver tables and branch based on the result.
 
       tasks:
@@ -10,6 +9,8 @@ resources:
         - task_key: validate_data
           spark_python_task:
             python_file: ../../src/jobs/validate_data.py
+            parameters:                            # CHANGED: whole block added
+              - ${var.catalog}
           environment_key: default
 
         # Check whether invalid records exist

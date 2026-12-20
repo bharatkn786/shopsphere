@@ -1,10 +1,12 @@
 resources:
   pipelines:
     silver_pipeline:
-      name: shopsphere_silver
-      catalog: workspace
+      name: shopsphere_silver_${bundle.target}
+      catalog: ${var.catalog}
       schema: silver
       serverless: true
+      configuration:
+        bundle_catalog: ${var.catalog}
       libraries:
         - file:
             path: ../../src/pipelines/silver/silver_pipeline.py
